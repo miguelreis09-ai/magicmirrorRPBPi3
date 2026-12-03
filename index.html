@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia de instalação do MagicMirror² no Raspberry Pi 3 e ideias para personalizar um espelho inteligente.">
+  <title>MagicMirror² — Guia Raspberry Pi 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-icon">◈</span> MagicMirror<span class="brand-muted">²</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#sobre">O projeto</a>
+      <a href="#instalacao">Instalação</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#hardware">Material</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow">PROJETO • RASPBERRY PI 3</p>
+        <h1>O teu espelho.<br><span>A tua informação.</span></h1>
+        <p class="hero-text">Aprende a instalar o MagicMirror², transforma um Raspberry Pi 3 no centro do teu espelho inteligente e descobre formas de o personalizar.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#instalacao">Começar instalação <span>→</span></a>
+          <a class="button secondary" href="#ideias">Explorar ideias</a>
+        </div>
+        <div class="hero-note"><span class="pulse"></span> Guia de referência para Raspberry Pi 3</div>
+      </div>
+      <div class="mirror-card" aria-label="Exemplo ilustrativo de um espelho inteligente">
+        <div class="mirror-glow"></div>
+        <div class="mirror-screen">
+          <div class="screen-top"><span id="liveDate">QUARTA-FEIRA, 3 DE DEZEMBRO</span><span class="screen-dot"></span></div>
+          <div class="screen-time" id="liveClock">21:49</div>
+          <div class="screen-line"></div>
+          <div class="screen-weather">☀️ <strong>18°</strong> <span>Lisboa · Céu limpo</span></div>
+          <div class="screen-bottom"><span>Bem-vindo ao teu dia.</span><span>◈ MM²</span></div>
+        </div>
+        <div class="mirror-caption">CONCEITO DE MAGIC MIRROR</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Resumo do projeto">
+      <div><strong>01</strong><span>Raspberry Pi 3</span></div>
+      <div><strong>02</strong><span>MagicMirror²</span></div>
+      <div><strong>03</strong><span>Módulos personalizáveis</span></div>
+      <div><strong>∞</strong><span>Possibilidades</span></div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="section-heading">
+        <p class="eyebrow">01 — CONHECER O PROJETO</p>
+        <h2>O que é o MagicMirror²?</h2>
+        <p>O MagicMirror² é uma plataforma de código aberto que permite apresentar informação num ecrã colocado por trás de um espelho semitransparente. O Raspberry Pi executa a aplicação e mostra os módulos escolhidos.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">◷</div><h3>Informação diária</h3><p>Hora, data, calendário, meteorologia e notícias num só local.</p></article>
+        <article class="feature"><div class="feature-icon">▦</div><h3>Personalizável</h3><p>Escolhe módulos, altera o aspeto e organiza o ecrã como quiseres.</p></article>
+        <article class="feature"><div class="feature-icon">⌘</div><h3>Expansível</h3><p>Adiciona sensores, controlo por voz e integrações com outros serviços.</p></article>
+      </div>
+      <div class="notice"><strong>Nota sobre o Raspberry Pi 3:</strong> é possível experimentar o MagicMirror², mas o desempenho depende da versão do sistema operativo, da memória disponível e dos módulos utilizados. Para uma utilização mais fluida, começa com poucos módulos e evita efeitos pesados. O Raspberry Pi 3 tem 1 GB de RAM.</div>
+    </section>
+
+    <section class="section install-section" id="instalacao">
+      <div class="section-heading">
+        <p class="eyebrow">02 — MONTAGEM DO SOFTWARE</p>
+        <h2>Instalar passo a passo</h2>
+        <p>Segue a sequência no Raspberry Pi OS. Os comandos são executados no Terminal. Faz primeiro as atualizações e confirma que tens ligação à Internet.</p>
+      </div>
+      <div class="requirements">
+        <div><span class="req-number">01</span><div><strong>Preparar o Raspberry Pi</strong><p>Raspberry Pi 3, cartão microSD (recomendado 16 GB ou mais), fonte de alimentação, teclado/rato para a configuração inicial e ligação à rede.</p></div></div>
+        <div><span class="req-number">02</span><div><strong>Instalar o Raspberry Pi OS</strong><p>Usa o Raspberry Pi Imager e escolhe uma versão compatível com o Pi 3. Para um espelho ligado diretamente ao ecrã, a versão Desktop é a opção mais simples para começar.</p><a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Descarregar Raspberry Pi Imager ↗</a></div></div>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-number">1</div><div class="step-body"><h3>Atualizar o sistema</h3><p>Abre o Terminal e instala as atualizações disponíveis.</p><pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre><button class="copy-btn" data-copy="sudo apt update\nsudo apt full-upgrade -y">Copiar comandos</button></div>
+        </article>
+        <article class="step">
+          <div class="step-number">2</div><div class="step-body"><h3>Instalar Git e ferramentas básicas</h3><p>O Git permite obter o código do projeto a partir do GitHub.</p><pre><code>sudo apt install -y git</code></pre><button class="copy-btn" data-copy="sudo apt install -y git">Copiar comando</button></div>
+        </article>
+        <article class="step">
+          <div class="step-number">3</div><div class="step-body"><h3>Descarregar o MagicMirror²</h3><p>Clona o repositório oficial e entra na pasta criada.</p><pre><code>git clone https://github.com/MagicMirrorOrg/MagicMirror
+cd MagicMirror</code></pre><button class="copy-btn" data-copy="git clone https://github.com/MagicMirrorOrg/MagicMirror\ncd MagicMirror">Copiar comandos</button></div>
+        </article>
+        <article class="step">
+          <div class="step-number">4</div><div class="step-body"><h3>Executar o instalador</h3><p>O método manual indicado pela documentação oficial instala as dependências do projeto. Antes deste passo, confirma que tens instalada a versão de Node.js exigida pela versão atual do MagicMirror².</p><pre><code>node --run install-mm</code></pre><button class="copy-btn" data-copy="node --run install-mm">Copiar comando</button><p class="small-warning">No Raspberry Pi 3, esta instalação pode demorar cerca de 10 minutos e o Terminal pode mostrar pouca atividade. Não interrompas o processo. Consulta a documentação se o comando <code>node --run</code> não existir: isso pode indicar que a versão do Node.js é demasiado antiga.</p></div>
+        </article>
+        <article class="step">
+          <div class="step-number">5</div><div class="step-body"><h3>Criar a configuração</h3><p>O ficheiro de exemplo pode ser copiado para criar a configuração pessoal.</p><pre><code>cp config/config.js.sample config/config.js</code></pre><button class="copy-btn" data-copy="cp config/config.js.sample config/config.js">Copiar comando</button><p>Edita o ficheiro com um editor de texto, por exemplo:</p><pre><code>nano config/config.js</code></pre><button class="copy-btn" data-copy="nano config/config.js">Copiar comando</button></div>
+        </article>
+        <article class="step">
+          <div class="step-number">6</div><div class="step-body"><h3>Iniciar o MagicMirror²</h3><p>Na pasta do projeto, inicia a aplicação com o comando atual da documentação.</p><pre><code>node --run start</code></pre><button class="copy-btn" data-copy="node --run start">Copiar comando</button><p>Quando a janela abrir, deverás ver a interface inicial do MagicMirror².</p></div>
+        </article>
+      </div>
+      <div class="notice warning"><strong>Importante:</strong> este guia segue o método manual atualmente documentado pelo projeto. A documentação exige a versão de Node.js indicada para a versão do MagicMirror² que vais instalar. O Raspberry Pi 3 é suportado pelo Electron, mas precisas da versão completa do Raspberry Pi OS com ambiente gráfico — a versão Lite não é adequada para abrir a aplicação Electron diretamente. Confirma os requisitos oficiais antes de instalar.</div>
+      <div class="official-links">
+        <a href="https://docs.magicmirror.builders/getting-started/installation.html" target="_blank" rel="noopener">Documentação oficial de instalação ↗</a>
+        <a href="https://github.com/MagicMirrorOrg/MagicMirror" target="_blank" rel="noopener">Repositório oficial no GitHub ↗</a>
+      </div>
+    </section>
+
+    <section class="section" id="modulos">
+      <div class="section-heading">
+        <p class="eyebrow">03 — PERSONALIZAÇÃO</p>
+        <h2>Módulos para começar</h2>
+        <p>O MagicMirror² já inclui módulos de base. Podes ativar, remover e configurar os que fazem sentido para o teu espelho.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module"><span class="module-symbol">◷</span><div><h3>Relógio e calendário</h3><p>Hora, data e próximos compromissos.</p><span class="tag">Essencial</span></div></article>
+        <article class="module"><span class="module-symbol">☁</span><div><h3>Meteorologia</h3><p>Temperatura, previsão e estado do tempo. Normalmente requer uma API ou serviço compatível.</p><span class="tag">Muito útil</span></div></article>
+        <article class="module"><span class="module-symbol">▤</span><div><h3>Notícias / RSS</h3><p>Manchetes de fontes noticiosas através de feeds RSS.</p><span class="tag">Informação</span></div></article>
+        <article class="module"><span class="module-symbol">✓</span><div><h3>Lista de tarefas</h3><p>Lembretes e tarefas do dia, com um módulo adequado.</p><span class="tag">Produtividade</span></div></article>
+        <article class="module"><span class="module-symbol">♫</span><div><h3>Música e áudio</h3><p>Controlos ou informação sobre o que está a tocar, conforme a integração escolhida.</p><span class="tag">Multimédia</span></div></article>
+        <article class="module"><span class="module-symbol">⌖</span><div><h3>Transportes</h3><p>Horários e informação de transportes públicos, se existir uma fonte de dados adequada.</p><span class="tag">Local</span></div></article>
+      </div>
+    </section>
+
+    <section class="section ideas-section" id="ideias">
+      <div class="section-heading">
+        <p class="eyebrow">04 — LEVAR MAIS LONGE</p>
+        <h2>O que podes acrescentar?</h2>
+        <p>Estas ideias podem transformar o espelho num projeto de eletrónica, programação e automação. Algumas exigem hardware, serviços externos ou programação adicional.</p>
+      </div>
+      <div class="idea-list">
+        <article class="idea"><div class="idea-icon">🎙️</div><div><h3>Assistente de voz com IA</h3><p>Microfone para receber comandos e uma coluna para responder. Podes integrar um serviço de IA através de uma aplicação própria em Python ou Node.js. É necessário acesso à Internet e, normalmente, uma API.</p><span class="level">Dificuldade: avançada</span></div></article>
+        <article class="idea"><div class="idea-icon">🌡️</div><div><h3>Sensores ambientais</h3><p>Usa um DHT22 ou BME280 para medir temperatura e humidade. Um pequeno programa pode enviar os valores para um módulo no espelho.</p><span class="level">Dificuldade: intermédia</span></div></article>
+        <article class="idea"><div class="idea-icon">💡</div><div><h3>Iluminação automática</h3><p>Adiciona uma fita LED e um sensor de luminosidade para ajustar a luz conforme o ambiente. Usa um circuito de acionamento adequado, não ligues a fita diretamente aos GPIO.</p><span class="level">Dificuldade: intermédia</span></div></article>
+        <article class="idea"><div class="idea-icon">📷</div><div><h3>Câmara e deteção de presença</h3><p>Uma câmara ou sensor PIR pode detetar presença e ativar o ecrã. Tem em conta a privacidade e permite desligar a câmara quando não é necessária.</p><span class="level">Dificuldade: intermédia / avançada</span></div></article>
+        <article class="idea"><div class="idea-icon">🏠</div><div><h3>Casa inteligente</h3><p>Mostra o estado de lâmpadas, tomadas e sensores através de uma integração com Home Assistant ou outro sistema domótico.</p><span class="level">Dificuldade: avançada</span></div></article>
+        <article class="idea"><div class="idea-icon">📅</div><div><h3>Agenda pessoal</h3><p>Apresenta compromissos, aniversários e lembretes. Protege as credenciais e evita expor informação pessoal no ecrã em locais partilhados.</p><span class="level">Dificuldade: intermédia</span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="section-heading">
+        <p class="eyebrow">05 — COMPONENTES</p>
+        <h2>Material recomendado</h2>
+        <p>Uma lista de referência para construíres um protótipo. Podes começar apenas com o Raspberry Pi e um monitor, antes de montares a estrutura do espelho.</p>
+      </div>
+      <div class="hardware-table">
+        <div class="hardware-row hardware-head"><span>Componente</span><span>Para que serve</span><span>Prioridade</span></div>
+        <div class="hardware-row"><strong>Raspberry Pi 3</strong><span>Executa o sistema e o MagicMirror².</span><span class="priority">Obrigatório</span></div>
+        <div class="hardware-row"><strong>Cartão microSD</strong><span>Sistema operativo e ficheiros do projeto.</span><span class="priority">Obrigatório</span></div>
+        <div class="hardware-row"><strong>Monitor HDMI</strong><span>Apresenta a interface do espelho.</span><span class="priority">Obrigatório</span></div>
+        <div class="hardware-row"><strong>Espelho semitransparente</strong><span>Permite ver o ecrã através do espelho.</span><span class="priority optional">Montagem final</span></div>
+        <div class="hardware-row"><strong>Microfone USB</strong><span>Recebe comandos de voz.</span><span class="priority optional">Opcional</span></div>
+        <div class="hardware-row"><strong>Coluna USB / 3,5 mm</strong><span>Reproduz respostas de voz e áudio.</span><span class="priority optional">Opcional</span></div>
+        <div class="hardware-row"><strong>Sensor DHT22 / BME280</strong><span>Mede temperatura e humidade.</span><span class="priority optional">Opcional</span></div>
+        <div class="hardware-row"><strong>Sensor PIR</strong><span>Deteta movimento ou presença.</span><span class="priority optional">Opcional</span></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">O TEU PROJETO COMEÇA AQUI</p>
+      <h2>Constrói. Personaliza.<br>Experimenta.</h2>
+      <p>Começa com o essencial e acrescenta funcionalidades à medida que o projeto evolui.</p>
+      <a class="button primary" href="https://docs.magicmirror.builders/" target="_blank" rel="noopener">Consultar documentação oficial ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#inicio">◈ MagicMirror<span class="brand-muted">²</span></a><p>Guia educativo independente • Raspberry Pi 3</p><p class="footer-small">MagicMirror² é um projeto de código aberto. Este site é um guia não oficial e não é afiliado aos seus responsáveis.</p></footer>
+</body>
+</html>
